@@ -1,180 +1,794 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXT AI - Assistentes Inteligentes</title>
+    <title>Orion - Gestão Inteligente de Projetos</title>
     <style>
-        /* Estilos Globais */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #111319;
+            --primary: #FF7300;
+            --primary-dark: #d45d00;
+            --text-primary: #F5F7FA;
+            --text-secondary: #9EA7B3;
+            --success: #3FB984;
+            --warning: #F7B500;
+            --danger: #F45B69;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Arial', sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: #000; /* Fundo Preto */
-            color: white; /* Texto Branco */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 115, 0, 0.18), transparent 55%),
+                        radial-gradient(circle at 80% 10%, rgba(244, 91, 105, 0.12), transparent 45%),
+                        var(--bg-dark);
+            color: var(--text-primary);
         }
 
-        /* Cabeçalho */
         header {
-            background-color: #FF7300; /* Laranja */
-            color: white;
-            padding: 20px;
-            text-align: center;
+            padding: 28px 5vw 36px;
+            background: linear-gradient(135deg, rgba(255, 115, 0, 0.12), rgba(255, 115, 0, 0));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .logo {
-            width: 100px;
-            display: block;
-            margin: 0 auto;
-            margin-bottom: 10px;
-        }
-
-        h1 {
+        header h1 {
             margin: 0;
-            font-size: 28px;
-            letter-spacing: 2px;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
         }
 
-        /* Container Principal */
-        .container {
+        header p {
+            margin: 6px 0 0;
+            color: var(--text-secondary);
+        }
+
+        nav {
+            margin-top: 22px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: rgba(255, 115, 0, 0.16);
+            border: 1px solid rgba(255, 115, 0, 0.35);
+            color: var(--text-primary);
+            padding: 10px 18px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        nav button:hover,
+        nav button.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            padding: 32px 5vw 120px;
+        }
+
+        aside {
+            background: rgba(10, 12, 18, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 24px;
+            backdrop-filter: blur(16px);
+            max-height: calc(100vh - 180px);
+            overflow: auto;
+            position: sticky;
+            top: 120px;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background-color: rgba(12, 14, 20, 0.95);
+            color: var(--text-primary);
+        }
+
+        .search-box span {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .project-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 80vh;
+            gap: 12px;
         }
 
-        .assistente {
-            background-color: #1a1a1a; /* Cinza Escuro */
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-            padding: 20px;
-            margin: 15px;
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-            border: 2px solid #FF7300; /* Laranja */
-        }
-
-        h2 {
-            margin-top: 0;
-            color: #FF7300; /* Laranja */
-        }
-
-        textarea {
-            width: 100%;
-            height: 80px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            margin-bottom: 10px;
-            padding: 10px;
-            font-size: 16px;
-            color: black;
-        }
-
-        button {
-            background-color: #FF7300; /* Laranja */
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
+        .project-card {
+            background: linear-gradient(150deg, rgba(255, 115, 0, 0.09), rgba(12, 14, 20, 0.95));
+            border-radius: 14px;
+            padding: 14px 16px;
             cursor: pointer;
-            transition: background-color 0.3s ease;
+            border: 1px solid transparent;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        button:hover {
-            background-color: #e56700; /* Laranja Mais Escuro */
+        .project-card:hover {
+            transform: translateX(4px);
+            border-color: rgba(255, 115, 0, 0.4);
         }
 
-        /* Rodapé */
-        footer {
-            background-color: #FF7300; /* Laranja */
-            color: white;
-            text-align: center;
-            padding: 10px;
-            position: fixed;
-            bottom: 0;
+        .project-card.active {
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(255, 115, 0, 0.18);
+        }
+
+        .project-card h3 {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+        }
+
+        .project-metadata {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .status-ok { background: rgba(63, 185, 132, 0.16); color: var(--success); }
+        .status-alert { background: rgba(247, 181, 0, 0.16); color: var(--warning); }
+        .status-risk { background: rgba(244, 91, 105, 0.16); color: var(--danger); }
+
+        section.content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: rgba(10, 12, 18, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 20px;
+            backdrop-filter: blur(12px);
+        }
+
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 1.15rem;
+        }
+
+        .kpi-value {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 6px 0 12px;
+        }
+
+        .kpi-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .progress-bar {
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), #FF9A3D);
+            width: 0;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: rgba(18, 20, 28, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .timeline-item strong {
+            font-size: 0.95rem;
+        }
+
+        .timeline-item span {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .kanban {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .kanban-column {
+            background: rgba(11, 13, 18, 0.78);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .kanban-column h3 {
+            margin-top: 0;
+            font-size: 1rem;
+        }
+
+        .task-card {
+            background: rgba(18, 20, 28, 0.85);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .task-card strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .ai-center {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            gap: 18px;
+        }
+
+        .insight-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .insight {
+            background: rgba(18, 20, 28, 0.84);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .insight h4 {
+            margin: 0 0 6px;
+        }
+
+        .chat-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            height: 100%;
+        }
+
+        .chat-box textarea {
             width: 100%;
+            min-height: 120px;
+            background: rgba(8, 9, 12, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            color: var(--text-primary);
+            padding: 14px;
+            resize: vertical;
+        }
+
+        .chat-box button {
+            align-self: flex-end;
+            background: var(--primary);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .chat-box button:hover {
+            background: var(--primary-dark);
+        }
+
+        .chat-response {
+            background: rgba(12, 14, 20, 0.85);
+            border-radius: 12px;
+            padding: 12px;
+            color: var(--text-secondary);
+            min-height: 80px;
+            border: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 20px 5vw;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 1100px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                position: static;
+                max-height: none;
+            }
+
+            .ai-center {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 600px) {
-            .assistente {
-                width: 100%;
+            header h1 {
+                font-size: 1.6rem;
+            }
+
+            nav {
+                flex-direction: column;
             }
         }
     </style>
 </head>
 <body>
     <header>
-        <img src="LOGO_DO_CLIENTE.png" alt="Logo NEXT AI" class="logo">
-        <h1>NEXT AI - Assistentes Inteligentes</h1>
+        <h1>Orion</h1>
+        <p>Gestão inteligente para múltiplos projetos com insights preditivos em tempo real.</p>
+        <nav>
+            <button class="active">Painel</button>
+            <button>Projetos</button>
+            <button>Times</button>
+            <button>Financeiro</button>
+            <button>Relatórios</button>
+        </nav>
     </header>
 
-    <div class="container">
-        <div class="assistente">
-            <h2>Extrator de Dados de PDF</h2>
-            <textarea id="inputExtrator" placeholder="Cole o conteúdo do PDF aqui"></textarea>
-            <button onclick="executarAssistente('extrator')">Executar</button>
-            <div id="resultadoExtrator"></div>
-        </div>
+    <main>
+        <aside>
+            <div class="search-box">
+                <input type="search" id="filtroProjetos" placeholder="Filtrar projetos...">
+                <span>⌕</span>
+            </div>
+            <ul class="project-list" id="listaProjetos"></ul>
+        </aside>
 
-        <div class="assistente">
-            <h2>Conciliador Bancário</h2>
-            <textarea id="inputConciliador" placeholder="Cole as transações bancárias aqui"></textarea>
-            <button onclick="executarAssistente('conciliador')">Executar</button>
-            <div id="resultadoConciliador"></div>
-        </div>
+        <section class="content">
+            <div class="grid" id="cardsResumo"></div>
 
-        <div class="assistente">
-            <h2>Análise de Indicadores Financeiros</h2>
-            <textarea id="inputIndicadores" placeholder="Cole os indicadores financeiros aqui"></textarea>
-            <button onclick="executarAssistente('indicadores')">Executar</button>
-            <div id="resultadoIndicadores"></div>
-        </div>
-    </div>
+            <div class="card">
+                <h2>Linha do tempo e riscos</h2>
+                <div class="timeline" id="linhaDoTempo"></div>
+            </div>
+
+            <div class="card">
+                <h2>Quadro de execução</h2>
+                <div class="kanban" id="kanban"></div>
+            </div>
+
+            <div class="card ai-center">
+                <div>
+                    <h2>Insights da IA</h2>
+                    <div class="insight-list" id="insightsIa"></div>
+                </div>
+                <div class="chat-box">
+                    <h2>Assistente estratégico</h2>
+                    <textarea id="perguntaIa" placeholder="Faça uma pergunta sobre o projeto selecionado"></textarea>
+                    <button id="botaoPerguntar">Analisar com IA</button>
+                    <div class="chat-response" id="respostaIa">Selecione um projeto e envie uma pergunta para receber recomendações contextualizadas.</div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2024 - NEXT AI. Todos os direitos reservados.</p>
+        <p>© 2024 Orion Intelligence. Plataforma de gestão com IA para líderes de projetos.</p>
     </footer>
 
     <script>
-        async function executarAssistente(tipo) {
-            let input, resultadoDiv;
-
-            if (tipo === 'extrator') {
-                input = document.getElementById('inputExtrator').value;
-                resultadoDiv = document.getElementById('resultadoExtrator');
-            } else if (tipo === 'conciliador') {
-                input = document.getElementById('inputConciliador').value;
-                resultadoDiv = document.getElementById('resultadoConciliador');
-            } else if (tipo === 'indicadores') {
-                input = document.getElementById('inputIndicadores').value;
-                resultadoDiv = document.getElementById('resultadoIndicadores');
+        const projetos = [
+            {
+                id: 1,
+                nome: "Expansão Plataforma E-learning",
+                gerente: "Carla Nogueira",
+                status: "ok",
+                area: "Educação",
+                scoreSaude: 0.82,
+                orcamento: { aprovado: 450000, utilizado: 312000 },
+                cronograma: { inicio: "2024-02-12", fim: "2024-09-20" },
+                etapas: [
+                    { titulo: "Discovery com usuários", entrega: "2024-03-05", status: "concluido" },
+                    { titulo: "MVP Gamificação", entrega: "2024-05-28", status: "em_andamento" },
+                    { titulo: "Lançamento LatAm", entrega: "2024-08-15", status: "pendente" }
+                ],
+                tarefas: [
+                    { titulo: "Entrevistas com professores", responsavel: "M. Silva", status: "done", prazo: "2024-02-28" },
+                    { titulo: "Mapa de jornadas", responsavel: "J. Lima", status: "doing", prazo: "2024-03-18" },
+                    { titulo: "Arquitetura de microserviços", responsavel: "A. Castro", status: "todo", prazo: "2024-04-05" },
+                    { titulo: "Teste com beta users", responsavel: "R. Campos", status: "todo", prazo: "2024-06-01" }
+                ],
+                riscos: [
+                    { impacto: "médio", descricao: "Dependência do fornecedor de conteúdo premium." }
+                ]
+            },
+            {
+                id: 2,
+                nome: "Suite Financeira Orion",
+                gerente: "Denis Azevedo",
+                status: "alert",
+                area: "Finanças",
+                scoreSaude: 0.68,
+                orcamento: { aprovado: 680000, utilizado: 512000 },
+                cronograma: { inicio: "2023-11-01", fim: "2024-07-30" },
+                etapas: [
+                    { titulo: "Core contábil", entrega: "2024-02-20", status: "concluido" },
+                    { titulo: "Integração bancária", entrega: "2024-04-30", status: "em_andamento" },
+                    { titulo: "Módulo IA antifraude", entrega: "2024-07-10", status: "pendente" }
+                ],
+                tarefas: [
+                    { titulo: "Mapear APIs bancárias", responsavel: "T. Rocha", status: "doing", prazo: "2024-03-25" },
+                    { titulo: "Modelagem antifraude", responsavel: "P. Farias", status: "todo", prazo: "2024-04-15" },
+                    { titulo: "Testes de conformidade", responsavel: "G. Paiva", status: "todo", prazo: "2024-05-05" },
+                    { titulo: "Migração de clientes piloto", responsavel: "S. Prado", status: "todo", prazo: "2024-05-20" }
+                ],
+                riscos: [
+                    { impacto: "alto", descricao: "Prazo crítico para homologação do Bacen." },
+                    { impacto: "médio", descricao: "Equipe de dados com 40% de capacidade." }
+                ]
+            },
+            {
+                id: 3,
+                nome: "Sistema Logístico Autônomo",
+                gerente: "Helena Mattos",
+                status: "risk",
+                area: "Indústria",
+                scoreSaude: 0.55,
+                orcamento: { aprovado: 920000, utilizado: 705000 },
+                cronograma: { inicio: "2023-09-10", fim: "2024-12-05" },
+                etapas: [
+                    { titulo: "Sensoriamento de frotas", entrega: "2024-01-22", status: "concluido" },
+                    { titulo: "Piloto em 3 centros", entrega: "2024-05-30", status: "em_andamento" },
+                    { titulo: "Escala nacional", entrega: "2024-11-18", status: "pendente" }
+                ],
+                tarefas: [
+                    { titulo: "Instalar módulos IoT", responsavel: "D. Ribeiro", status: "doing", prazo: "2024-03-10" },
+                    { titulo: "Treinar modelos de rota", responsavel: "B. Couto", status: "doing", prazo: "2024-04-02" },
+                    { titulo: "Negociar seguros", responsavel: "L. Franco", status: "todo", prazo: "2024-04-15" },
+                    { titulo: "Auditoria LGPD", responsavel: "I. Teles", status: "todo", prazo: "2024-03-28" }
+                ],
+                riscos: [
+                    { impacto: "alto", descricao: "Atraso na liberação de licenças municipais." },
+                    { impacto: "médio", descricao: "Sobrecarga na equipe jurídica." }
+                ]
             }
+        ];
 
-            const prompt = `Execute o assistente ${tipo} com o seguinte input: ${input}`;
+        let projetoSelecionado = null;
 
-            try {
-                const resposta = await fetch('https://api.openai.com/v1/completions', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': 'Bearer SUA_API_KEY'
-                    },
-                    body: JSON.stringify({
-                        model: 'text-davinci-003',
-                        prompt: prompt,
-                        max_tokens: 300
-                    })
-                });
+        const listaProjetos = document.getElementById('listaProjetos');
+        const filtroProjetos = document.getElementById('filtroProjetos');
+        const cardsResumo = document.getElementById('cardsResumo');
+        const linhaDoTempo = document.getElementById('linhaDoTempo');
+        const kanban = document.getElementById('kanban');
+        const insightsIa = document.getElementById('insightsIa');
+        const respostaIa = document.getElementById('respostaIa');
+        const botaoPerguntar = document.getElementById('botaoPerguntar');
+        const perguntaIa = document.getElementById('perguntaIa');
 
-                const dados = await resposta.json();
-                resultadoDiv.innerHTML = `<p>${dados.choices[0].text}</p>`;
-            } catch (error) {
-                resultadoDiv.innerHTML = `<p>Erro ao executar o assistente: ${error.message}</p>`;
+        function formatarDinheiro(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+        }
+
+        function calcularStatus(projeto) {
+            const atraso = projeto.tarefas.filter(t => new Date(t.prazo) < new Date() && t.status !== 'done');
+            if (atraso.length >= 2 || projeto.scoreSaude < 0.6) return 'risk';
+            if (atraso.length === 1 || projeto.scoreSaude < 0.75) return 'alert';
+            return 'ok';
+        }
+
+        function statusParaClasse(status) {
+            switch (status) {
+                case 'risk': return 'status-pill status-risk';
+                case 'alert': return 'status-pill status-alert';
+                default: return 'status-pill status-ok';
             }
         }
+
+        function statusParaDescricao(status) {
+            return {
+                ok: 'Saudável',
+                alert: 'Atenção',
+                risk: 'Crítico'
+            }[status] || 'Indefinido';
+        }
+
+        function renderizarLista(filtro = '') {
+            listaProjetos.innerHTML = '';
+            const termo = filtro.trim().toLowerCase();
+            projetos
+                .filter(p => p.nome.toLowerCase().includes(termo) || p.area.toLowerCase().includes(termo))
+                .forEach(projeto => {
+                    const card = document.createElement('li');
+                    card.className = 'project-card' + (projetoSelecionado?.id === projeto.id ? ' active' : '');
+                    card.innerHTML = `
+                        <div class="project-metadata">
+                            <span>${projeto.area}</span>
+                            <span class="${statusParaClasse(calcularStatus(projeto))}">${statusParaDescricao(calcularStatus(projeto))}</span>
+                        </div>
+                        <h3>${projeto.nome}</h3>
+                        <div class="project-metadata">
+                            <span>${projeto.gerente}</span>
+                            <span>${Math.round(projeto.scoreSaude * 100)}% saúde</span>
+                        </div>`;
+                    card.addEventListener('click', () => selecionarProjeto(projeto.id));
+                    listaProjetos.appendChild(card);
+                });
+        }
+
+        function selecionarProjeto(id) {
+            projetoSelecionado = projetos.find(p => p.id === id);
+            renderizarLista(filtroProjetos.value);
+            atualizarDashboard();
+        }
+
+        function atualizarDashboard() {
+            if (!projetoSelecionado) return;
+            renderizarResumo();
+            renderizarTimeline();
+            renderizarKanban();
+            renderizarInsights();
+            respostaIa.textContent = 'Aguardando sua pergunta para gerar recomendações com IA contextual.';
+        }
+
+        function renderizarResumo() {
+            const totalTarefas = projetoSelecionado.tarefas.length;
+            const concluidas = projetoSelecionado.tarefas.filter(t => t.status === 'done').length;
+            const emExecucao = projetoSelecionado.tarefas.filter(t => t.status === 'doing').length;
+            const pendentes = totalTarefas - concluidas - emExecucao;
+            const progresso = Math.round((concluidas / totalTarefas) * 100);
+            const burnRate = projetoSelecionado.orcamento.utilizado / projetoSelecionado.orcamento.aprovado;
+
+            cardsResumo.innerHTML = `
+                <div class="card">
+                    <h2>Saúde do projeto</h2>
+                    <div class="kpi-value">${Math.round(projetoSelecionado.scoreSaude * 100)}%</div>
+                    <div class="kpi-subtitle">Monitorado por IA com base no progresso, custos e riscos.</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(projetoSelecionado.scoreSaude * 100)}%"></div></div>
+                </div>
+                <div class="card">
+                    <h2>Execução</h2>
+                    <div class="kpi-value">${progresso}%</div>
+                    <div class="kpi-subtitle">${concluidas} concluídas • ${emExecucao} em curso • ${pendentes} pendentes</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${progresso}%"></div></div>
+                </div>
+                <div class="card">
+                    <h2>Orçamento</h2>
+                    <div class="kpi-value">${formatarDinheiro(projetoSelecionado.orcamento.utilizado)}</div>
+                    <div class="kpi-subtitle">de ${formatarDinheiro(projetoSelecionado.orcamento.aprovado)} (${Math.round(burnRate * 100)}% utilizados)</div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, Math.round(burnRate * 100))}%"></div></div>
+                </div>
+                <div class="card">
+                    <h2>Riscos ativos</h2>
+                    <div class="kpi-value">${projetoSelecionado.riscos.length}</div>
+                    <div class="kpi-subtitle">Monitorados automaticamente pela inteligência contextual.</div>
+                </div>`;
+        }
+
+        function renderizarTimeline() {
+            linhaDoTempo.innerHTML = '';
+            projetoSelecionado.etapas.forEach(etapa => {
+                const statusClass = etapa.status === 'concluido' ? 'status-ok' : etapa.status === 'em_andamento' ? 'status-alert' : 'status-risk';
+                const elemento = document.createElement('div');
+                elemento.className = 'timeline-item';
+                elemento.innerHTML = `
+                    <div>
+                        <strong>${etapa.titulo}</strong>
+                        <div class="status-pill ${statusClass}">${etapa.status.replace('_', ' ')}</div>
+                    </div>
+                    <span>Entrega: ${new Date(etapa.entrega).toLocaleDateString('pt-BR')}</span>`;
+                linhaDoTempo.appendChild(elemento);
+            });
+        }
+
+        function renderizarKanban() {
+            const colunas = {
+                todo: { titulo: 'A Fazer', tarefas: [] },
+                doing: { titulo: 'Em Progresso', tarefas: [] },
+                done: { titulo: 'Concluído', tarefas: [] }
+            };
+
+            projetoSelecionado.tarefas.forEach(tarefa => {
+                colunas[tarefa.status]?.tarefas.push(tarefa);
+            });
+
+            kanban.innerHTML = Object.values(colunas).map(coluna => `
+                <div class="kanban-column">
+                    <h3>${coluna.titulo}</h3>
+                    ${coluna.tarefas.map(tarefa => `
+                        <div class="task-card">
+                            <strong>${tarefa.titulo}</strong>
+                            <div class="task-meta">
+                                <span>${tarefa.responsavel}</span>
+                                <span>${new Date(tarefa.prazo).toLocaleDateString('pt-BR')}</span>
+                            </div>
+                        </div>
+                    `).join('') || '<p>Nenhuma tarefa.</p>'}
+                </div>
+            `).join('');
+        }
+
+        function gerarInsights(projeto) {
+            const total = projeto.tarefas.length;
+            const concluidas = projeto.tarefas.filter(t => t.status === 'done').length;
+            const andamento = projeto.tarefas.filter(t => t.status === 'doing');
+            const pendentes = total - concluidas - andamento.length;
+            const atrasadas = projeto.tarefas.filter(t => new Date(t.prazo) < new Date() && t.status !== 'done');
+            const riscoAlto = projeto.riscos.some(r => r.impacto === 'alto');
+
+            const insights = [
+                {
+                    titulo: 'Prioridades sugeridas',
+                    mensagem: atrasadas.length
+                        ? `Priorize ${atrasadas.length} tarefa(s) atrasada(s). Destaque para "${atrasadas[0].titulo}".`
+                        : andamento.length
+                            ? `Mantenha cadência nas ${andamento.length} tarefas em andamento. Avalie suporte adicional para ${andamento[0].responsavel}.`
+                            : 'Distribua novas demandas para garantir avanços constantes.'
+                },
+                {
+                    titulo: 'Previsão de entrega',
+                    mensagem: concluidas / total > 0.5
+                        ? 'A projeção de entrega está dentro do previsto, mantendo ritmo atual.'
+                        : 'Ritmo de entrega abaixo de 50%. Replaneje marcos ou realoque recursos.'
+                }
+            ];
+
+            if (riscoAlto) {
+                const risco = projeto.riscos.find(r => r.impacto === 'alto');
+                insights.push({
+                    titulo: 'Risco crítico',
+                    mensagem: `Atue imediatamente sobre: ${risco.descricao}`
+                });
+            }
+
+            const burnRate = projeto.orcamento.utilizado / projeto.orcamento.aprovado;
+            insights.push({
+                titulo: 'Uso de orçamento',
+                mensagem: burnRate > 0.75
+                    ? 'O consumo financeiro está acima de 75%. Reavalie entregáveis antes de novos gastos.'
+                    : 'Espaço financeiro saudável. Considere antecipar compras estratégicas.'
+            });
+
+            if (pendentes > andamento.length) {
+                insights.push({
+                    titulo: 'Capacidade da equipe',
+                    mensagem: 'Há mais tarefas pendentes do que em execução. Reforce squad ou reordene prioridades.'
+                });
+            }
+
+            return insights;
+        }
+
+        function renderizarInsights() {
+            insightsIa.innerHTML = '';
+            gerarInsights(projetoSelecionado).forEach(insight => {
+                const elemento = document.createElement('div');
+                elemento.className = 'insight';
+                elemento.innerHTML = `
+                    <h4>${insight.titulo}</h4>
+                    <p>${insight.mensagem}</p>`;
+                insightsIa.appendChild(elemento);
+            });
+        }
+
+        function analisarPerguntaComIA(pergunta) {
+            if (!projetoSelecionado) {
+                return 'Selecione um projeto antes de solicitar uma análise.';
+            }
+
+            if (!pergunta.trim()) {
+                return 'Descreva uma pergunta ou desafio para receber recomendações da IA.';
+            }
+
+            const total = projetoSelecionado.tarefas.length;
+            const concluidas = projetoSelecionado.tarefas.filter(t => t.status === 'done').length;
+            const andamento = projetoSelecionado.tarefas.filter(t => t.status === 'doing');
+            const atrasadas = projetoSelecionado.tarefas.filter(t => new Date(t.prazo) < new Date() && t.status !== 'done');
+            const riscoAlto = projetoSelecionado.riscos.find(r => r.impacto === 'alto');
+            const burnRate = projetoSelecionado.orcamento.utilizado / projetoSelecionado.orcamento.aprovado;
+
+            let resposta = `Analisando **${projetoSelecionado.nome}**:\n`;
+            resposta += `• Progresso: ${Math.round((concluidas / total) * 100)}% (${concluidas}/${total} tarefas concluídas).\n`;
+            resposta += `• Em execução: ${andamento.length} tarefa(s).`;
+
+            if (atrasadas.length) {
+                resposta += `\n• Atrasos detectados: ${atrasadas.length}. Priorize ${atrasadas[0].titulo}.`;
+            }
+
+            if (riscoAlto) {
+                resposta += `\n• Risco crítico: ${riscoAlto.descricao}`;
+            }
+
+            resposta += `\n• Orçamento utilizado: ${Math.round(burnRate * 100)}%.`;
+
+            if (/prazo|cronogram/i.test(pergunta)) {
+                resposta += '\nSugestão: replique rituais semanais com foco em marcos críticos e ajuste o roadmap em Sprints.';
+            }
+
+            if (/equipe|time/i.test(pergunta)) {
+                resposta += '\nEquipe: redistribua tarefas pendentes para colaboradores com menor carga e considere reforço temporário.';
+            }
+
+            if (/risco|risk/i.test(pergunta)) {
+                resposta += '\nRisco: defina planos de contingência e acompanhe indicadores diariamente até mitigação.';
+            }
+
+            if (burnRate > 0.85) {
+                resposta += '\nFinanceiro: o consumo está acima do ideal. Considere renegociar entregas para manter margem.';
+            }
+
+            resposta += '\n\nPróximos passos sugeridos:\n1. Revise o quadro de execução e desbloqueie dependências críticas.\n2. Atualize stakeholders com previsões baseadas em dados.\n3. Registre aprendizados no playbook corporativo para reutilização.\n';
+
+            return resposta;
+        }
+
+        filtroProjetos.addEventListener('input', (event) => {
+            renderizarLista(event.target.value);
+        });
+
+        botaoPerguntar.addEventListener('click', () => {
+            const resultado = analisarPerguntaComIA(perguntaIa.value);
+            respostaIa.innerHTML = resultado.replace(/\n/g, '<br>');
+        });
+
+        renderizarLista();
+        selecionarProjeto(projetos[0].id);
     </script>
 </body>
 </html>
-
